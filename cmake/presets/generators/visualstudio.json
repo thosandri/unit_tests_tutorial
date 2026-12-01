@@ -1,0 +1,10 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "visualstudio",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022"
+    }
+  ]
+}

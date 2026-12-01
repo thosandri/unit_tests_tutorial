@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "include": [
+    "../config/binaryDir.json",
+    "../generators/visualstudio.json"
+  ],
+
+  "configurePresets": [
+    {
+      "name": "msvc",
+      "inherits": [ "binarydir", "visualstudio" ],
+      "displayName": "msvc",
+      "description": "MSVC configure preset"
+    }
+  ],
+
+  "buildPresets": [
+    {
+      "name": "msvc-debug",
+      "displayName": "MSVC debug build",
+      "description": "MSVC debug build",
+      "configurePreset": "msvc",
+      "configuration": "Debug",
+      "verbose": true
+    },
+
+    {
+      "name": "msvc-release",
+      "displayName": "MSVC release build",
+      "description": "MSVC release build",
+      "configurePreset": "msvc",
+      "configuration": "Release"
+    }
+  ],
+
+  "testPresets": [
+    {
+      "name": "msvc-debug",
+      "displayName": "Unit tests msvc debug",
+      "configurePreset": "msvc",
+      "output": {
+        "verbosity": "extra",
+        "outputOnFailure": true
+      },
+      "configuration" :  "Debug"
+    },
+
+    {
+      "name": "msvc-release",
+      "displayName": "Unit tests msvc release",
+      "configurePreset": "msvc",
+      "output": {
+        "verbosity": "extra",
+        "outputOnFailure": true
+      },
+      "configuration" :  "Release"
+    }
+  ]
+}
