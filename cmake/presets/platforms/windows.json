@@ -42,7 +42,7 @@
         "verbosity": "extra",
         "outputOnFailure": true
       },
-      "configuration" :  "Debug"
+      "configuration": "Debug"
     },
 
     {
@@ -53,7 +53,49 @@
         "verbosity": "extra",
         "outputOnFailure": true
       },
-      "configuration" :  "Release"
+      "configuration": "Release"
+    }
+  ],
+
+  "workflowPresets": [
+    {
+      "name": "ci-msvc-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "msvc"
+        },
+
+        {
+          "type": "build",
+          "name": "msvc-debug"
+        },
+
+        {
+          "type": "test",
+          "name": "msvc-debug"
+        }
+      ]
+    },
+
+    {
+      "name": "ci-msvc-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "msvc"
+        },
+
+        {
+          "type": "build",
+          "name": "msvc-release"
+        },
+
+        {
+          "type": "test",
+          "name": "msvc-release"
+        }
+      ]
     }
   ]
 }

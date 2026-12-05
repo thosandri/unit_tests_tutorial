@@ -14,10 +14,10 @@ jobs:
   build-and-test:
     strategy:
       matrix:
-        target: [{os: ubuntu-24.04, preset: gcc-make-debug}, 
-                 {os: ubuntu-24.04, preset: gcc-make-release},
-                 {os: windows-2022, preset: msvc-debug},
-                 {os: windows-2022, preset: msvc-release}]
+        target: [{os: ubuntu-24.04, workflow: ci-gcc-make-debug}, 
+                 {os: ubuntu-24.04, workflow: ci-gcc-make-release},
+                 {os: windows-2022, workflow: ci-msvc-debug},
+                 {os: windows-2022, workflow: ci-msvc-release}]
 
     runs-on: ${{matrix.target.os}}
     steps:
@@ -31,15 +31,6 @@ jobs:
       #       make --version
       #       ninja --version
   
-      - name: Configure
+      - name: Workflow (build, test)
         run:
-           cmake --preset ${{matrix.target.preset}}
-
-      - name: Build
-        run:
-           cmake --build --preset ${{matrix.target.preset}}
-      
-      - name: Launch unit tests 
-        run:
-           ctest --preset ${{matrix.target.preset}}
-    
+           cmake --workflow --preset ${{matrix.target.workflow}}

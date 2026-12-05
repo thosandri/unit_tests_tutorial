@@ -64,5 +64,47 @@
         "outputOnFailure": true
       }
     }
+  ],
+
+  "workflowPresets": [
+    {
+      "name": "ci-gcc-make-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-make-debug"
+        },
+
+        {
+          "type": "build",
+          "name": "gcc-make-debug"
+        },
+
+        {
+          "type": "test",
+          "name": "gcc-make-debug"
+        }
+      ]
+    },
+
+    {
+      "name": "ci-gcc-make-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-make-release"
+        },
+
+        {
+          "type": "build",
+          "name": "gcc-make-release"
+        },
+
+        {
+          "type": "test",
+          "name": "gcc-make-release"
+        }
+      ]
+    }
   ]
 }
