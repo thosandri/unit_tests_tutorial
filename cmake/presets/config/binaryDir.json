@@ -1,0 +1,10 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "binarydir",
+      "hidden": true,
+      "binaryDir" :  "${sourceDir}/build/${presetName}"
+    }
+  ]
+}

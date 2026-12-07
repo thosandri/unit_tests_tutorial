@@ -11,45 +11,18 @@ on:
   workflow_dispatch:
  
 jobs:
-  build-and-test-debug:
-    runs-on: ubuntu-24.04
+  build-and-test:
+    strategy:
+      matrix:
+        target: [{os: ubuntu-24.04, workflow: ci-gcc-make-debug}, 
+                 {os: ubuntu-24.04, workflow: ci-gcc-make-release},
+                 {os: windows-2022, workflow: ci-msvc-debug},
+                 {os: windows-2022, workflow: ci-msvc-release}]
+
+    runs-on: ${{matrix.target.os}}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Display tools version
-        run: |
-            g++ --version
-            clang --version
-            cmake --version
-            make --version
-            ninja --version
   
-      - name: Configure
+      - name: Workflow (build, test)
         run:
-           cmake --preset gcc-make-debug
-
-      - name: Build
-        run:
-           cmake --build --preset gcc-make-debug-build
-      
-      - name: Launch unit tests in Debug
-        run:
-           ctest --preset unit-tests-ci-gcc-debug
-
-  build-and-test-release:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Configure
-        run:
-           cmake --preset gcc-make-release
-
-      - name: Build
-        run:
-           cmake --build --preset gcc-make-release-build
-      
-      - name: Launch unit tests in Release
-        run:
-           ctest --preset unit-tests-ci-gcc-release
-    
+           cmake --workflow --preset ${{matrix.target.workflow}}

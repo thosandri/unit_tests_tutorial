@@ -33,7 +33,7 @@ function (add_unit_test ut_name)
 
 	add_test(NAME ${ut_name} COMMAND $<TARGET_FILE:${ut_name}>)
 
-	set_target_properties(${test_name}
+	set_target_properties(${ut_name}
 		PROPERTIES DEBUG_POSTFIX _d
 		RUNTIME_OUTPUT_DIRECTORY ${BIN_OUTPUT_DIR}/tests
 	)

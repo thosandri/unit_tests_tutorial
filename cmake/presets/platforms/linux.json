@@ -1,0 +1,110 @@
+{
+  "version": 6,
+  "include": [
+    "../config/binaryDir.json",
+    "../config/debug.json",
+    "../config/release.json",
+    "../generators/make.json",
+    "../generators/ninja.json",
+    "../compilers/gcc.json"
+  ],
+
+  "configurePresets": [
+    {
+      "name": "gcc-make-debug",
+      "inherits": [ "binarydir", "gcc", "make", "debug" ],
+      "displayName": "GCC make debug",
+      "description": "GCC make debug"
+    },
+
+    {
+      "name": "gcc-make-release",
+      "inherits": [ "binarydir", "gcc", "make", "release" ],
+      "displayName": "GCC make release",
+      "description": "GCC make release"
+    }
+  ],
+
+  "buildPresets": [
+    {
+      "name": "gcc-make-debug",
+      "displayName": "GCC make debug build",
+      "description": "GCC make debug build",
+      "configurePreset": "gcc-make-debug",
+      "verbose": true,
+      "jobs": 10
+    },
+
+    {
+      "name": "gcc-make-release",
+      "displayName": "GCC make release",
+      "description": "GCC make release",
+      "configurePreset": "gcc-make-release",
+      "jobs": 10
+    }
+  ],
+
+  "testPresets": [
+    {
+      "name": "gcc-make-debug",
+      "displayName": "Unit tests CI GCC make debug",
+      "configurePreset": "gcc-make-debug",
+      "output": {
+        "verbosity": "extra",
+        "outputOnFailure": true
+      }
+    },
+
+    {
+      "name": "gcc-make-release",
+      "displayName": "Unit tests GCC make release",
+      "configurePreset": "gcc-make-release",
+      "output": {
+        "verbosity": "extra",
+        "outputOnFailure": true
+      }
+    }
+  ],
+
+  "workflowPresets": [
+    {
+      "name": "ci-gcc-make-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-make-debug"
+        },
+
+        {
+          "type": "build",
+          "name": "gcc-make-debug"
+        },
+
+        {
+          "type": "test",
+          "name": "gcc-make-debug"
+        }
+      ]
+    },
+
+    {
+      "name": "ci-gcc-make-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "gcc-make-release"
+        },
+
+        {
+          "type": "build",
+          "name": "gcc-make-release"
+        },
+
+        {
+          "type": "test",
+          "name": "gcc-make-release"
+        }
+      ]
+    }
+  ]
+}
